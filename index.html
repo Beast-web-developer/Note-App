@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Note App</title>
+<meta name="claude:search" content="Note App is a calm notes app for writing, tagging, colouring, pinning and searching short notes. Notes show as soft lavender cards with gentle animation, in light and dark themes. Deleting a note offers an undo. Notes stay on the device. Similar to Google Keep or Apple Notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Raleway:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>Note App</h1>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search notes" aria-label="Search notes" autocomplete="off"></label>
+    <button id="new" class="btn primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New note</button>
+  </div>
+</header>
+<main>
+  <div id="warn" class="warn" hidden>Your browser blocked saving, so notes will disappear when you close this page.</div>
+  <div id="chips" class="chips" role="group" aria-label="Filter by tag"></div>
+  <p id="count" class="meta" aria-live="polite"></p>
+  <section id="grid" class="grid" aria-label="Notes"></section>
+  <div id="empty" class="empty" hidden></div>
+  <p class="foot">Notes are saved on this device only.</p>
+</main>
+
+<div id="ov" class="overlay" hidden>
+  <div id="panel" class="panel" role="dialog" aria-modal="true" aria-label="Edit note">
+    <input id="et" class="t" type="text" placeholder="Title" aria-label="Title" maxlength="120">
+    <textarea id="eb" placeholder="Write your note…" aria-label="Note text"></textarea>
+    <input id="eg" class="tg" type="text" placeholder="Tag (optional), e.g. work" aria-label="Tag" maxlength="20">
+    <div class="row" id="sws" role="group" aria-label="Colour"></div>
+    <div class="row">
+      <button id="epin" class="btn" type="button" aria-pressed="false">Pin</button>
+      <button id="edel" class="btn danger" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+      <span id="words" class="words grow"></span>
+      <button id="ecancel" class="btn" type="button">Cancel</button>
+      <button id="esave" class="btn primary" type="button">Save</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden><span id="tmsg"></span><button id="undo" type="button">Undo</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
